@@ -60,6 +60,15 @@ npm run dev          # http://localhost:5173, proxies /api/* to the backend on :
 | `npm run screenshots`     | Regenerates `docs/screenshots/`                                                                                          |
 | `npm run check`           | lint + format check + unit tests + build                                                                                 |
 
+<!--
+REVIEW (Alejandra Rivas): `npm run format:check` (and therefore `npm run check`) fails on
+Windows even though the code is formatted. frontend/.prettierrc.json has no "endOfLine"
+option, so Prettier defaults to "lf", and with git core.autocrlf=true the files are checked
+out with CRLF. On my machine it reported ~155 files; with --end-of-line auto, nothing in
+src/ is flagged. The root .prettierrc.json on main had "endOfLine": "auto". Suggest adding
+it to frontend/.prettierrc.json, or adding a .gitattributes with "* text=auto eol=lf".
+-->
+
 The browser-based scripts (`test:e2e`, `test:a11y`, etc.) need the **real backend** behind them -
 they exercise live login, saving and deleting. Run `npm run build`, then `cd ../backend && npm
 start`, then from here: `BASE_URL=http://localhost:3000 npm run test:e2e` (and the same
