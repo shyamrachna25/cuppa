@@ -14,6 +14,7 @@ export default function StatsSummary({ stats }) {
     {
       icon: Star,
       label: 'Average rating',
+      // It'd be nice to round the average rating here or else it might end up showing really long decimals sometimes
       value: stats.averageRating ?? '-',
       detail: 'out of 5 cups',
     },
