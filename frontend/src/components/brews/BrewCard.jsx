@@ -24,6 +24,7 @@ export default function BrewCard({
 }) {
   const location = useLocation();
   const context = `${brew.bean}, ${formatDate(brew.date)}`;
+  // I see this split in your BestBrew.jsx file too, so perhaps a shared helper would help them both stay in sync better
   const [roaster, ...rest] = brew.bean.split(' · ');
   const lot = rest.join(' · ');
   const specs = [
@@ -90,6 +91,7 @@ export default function BrewCard({
               title="Details"
             >
               <Eye aria-hidden="true" />
+              {/* I really like the way you've added accessibility here. It's very clear which brew each action is for */}
               <span className="visually-hidden">Details for {context}</span>
             </button>
           </li>
