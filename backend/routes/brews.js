@@ -26,6 +26,14 @@ router.get("/", async (req, res) => {
     const brews = await findBrewsByUser(req.user._id.toString(), { method, start, end });
     res.json(brews);
   } catch (_err) {
+    // REVIEW (Alejandra Rivas): Silent error, same as in the first review. The error is
+    // discarded, so if MongoDB fails nothing reaches the Render logs and the only clue is
+    // the generic 500 message. This applies to all 5 catch blocks in this file and the 5
+    // in routes/tastings.js. At minimum log it, e.g.
+    //   console.error("GET /api/brews failed:", err);
+    // Since Express 5 forwards rejected promises to next(err), another option is to drop
+    // these try/catch blocks and add one error-handling middleware in server.js that
+    // logs the error and sends the 500.
     res.status(500).json({ errors: ["Could not load brews."] });
   }
 });
