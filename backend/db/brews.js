@@ -6,6 +6,12 @@ async function brewsCollection() {
   return db.collection("brews");
 }
 
+// REVIEW (Alejandra Rivas): updatedAt is lost on edit. brewService.updateBrew (frontend)
+// sends updatedAt, but brewFields only whitelists the fields below, so it is never saved.
+// brewFromBackend then falls back to createdAt, so an edited brew always looks unedited.
+// Suggest setting it on the server instead of trusting the client, e.g. in updateBrew:
+//   { $set: { ...brewFields(data), updatedAt: new Date() } }
+// (db/tastings.js already does this in updateTasting.)
 function brewFields(data) {
   return {
     beanName: data.beanName.trim(),

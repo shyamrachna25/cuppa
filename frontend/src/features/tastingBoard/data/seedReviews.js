@@ -5,6 +5,12 @@ import { DEMO_ANCHOR_DATE, DEMO_USER } from '../../../data/constants.js';
 export const ROAST_LEVELS = ['Light', 'Medium-light', 'Medium', 'Medium-dark', 'Dark'];
 export const PROCESSES = ['Washed', 'Natural', 'Honey', 'Anaerobic', 'Wet-hulled'];
 
+// REVIEW (Alejandra Rivas): Leftover code. Only ROAST_LEVELS and PROCESSES above are
+// imported (by ReviewFilters.jsx and ReviewForm.jsx). Everything below (AUTHORS, COFFEES,
+// OPENERS, MIDDLES, CLOSERS and generateReviews) is the mock data from the localStorage
+// prototype. Reviews now come from MongoDB via /api/tastings, so none of it is used.
+// Consider moving the two constants to data/constants.js and deleting this file.
+
 /* Fictional community members. */
 const AUTHORS = [
   { id: 'user-mara', name: 'mara.k' },
